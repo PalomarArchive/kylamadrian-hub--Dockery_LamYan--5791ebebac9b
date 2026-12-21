@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite the paper it formalizes."
+title: "Dockery_LamYan: a Lean formalization of the main results of A. Yan and K.-Y. Lam, Selection for slow dispersal in multispecies competition: A computer-assisted proof"
+authors:
+  - family-names: Lam
+    given-names: King-Yeung
+license: Apache-2.0
+references:
+  - type: unpublished
+    title: "Selection for slow dispersal in multispecies competition: A computer-assisted proof"
+    authors:
+      - family-names: Yan
+        given-names: An
+      - family-names: Lam
+        given-names: King-Yeung
+    notes: "Manuscript, version of 21 December 2026."

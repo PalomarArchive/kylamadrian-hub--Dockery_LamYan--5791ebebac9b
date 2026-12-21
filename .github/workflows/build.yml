@@ -1,0 +1,36 @@
+name: build
+
+# Manual dispatch only: builds the libraries, the seal check and the axiom audit.
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free runner disk space
+        run: |
+          set -Eeuo pipefail
+          if [[ "${RUNNER_ENVIRONMENT:-}" == github-hosted ]]; then
+            sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+            sudo docker image prune --all --force > /dev/null || true
+          fi
+          df -h .
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Mathlib cache
+        run: lake exe cache get
+      - name: Frozen files match the manifest
+        run: python3 scripts/check_frozen.py
+      - name: Build
+        run: lake build
+      - name: Seal check and axiom audit
+        run: lake build Seal Audit 2>&1 | tee audit.log
+      - name: Axioms are standard
+        run: |
+          test "$(grep -c "depends on axioms" audit.log)" -eq 8
+          test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" audit.log)" -eq 8

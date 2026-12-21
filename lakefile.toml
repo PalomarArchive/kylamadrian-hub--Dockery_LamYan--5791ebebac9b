@@ -1,0 +1,75 @@
+name = "DockeryYan"
+version = "0.1.0"
+keywords = ["math", "reaction-diffusion", "competition-diffusion", "slow dispersal"]
+requiresModuleSystem = true
+defaultTargets = ["DockeryFrozen", "Dockery"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+# Mathlib v4.36.0 and Tau Ceti at the revision pinned by PaperLib
+# 73c76b4ba5589d4214cc55baeacc7d3984d29c86 (see vendor/PaperLib/README.md).
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+
+# The 18 frozen definitions and cited-input propositions (one declaration per file).
+[[lean_lib]]
+name = "DockeryFrozen"
+srcDir = "frozen"
+globs = ["Dockery.Frozen.Defs.+", "Dockery.Frozen.Inputs.+"]
+leanOptions = { linter.flexible = true, linter.mathlibStandardSet = true, linter.style.longFile = 1500 }
+
+# The 4 frozen theorem statements, all sealed (`by exact Dockery.Proof.…`): Theorems A(i)
+# (`thm2_1_i`), A(ii) (`thmA_ii`), B (`thmB`) and C (`thmC1d`). Not a default target; nothing in
+# the default targets imports them.
+[[lean_lib]]
+name = "DockeryFrozenTheorems"
+srcDir = "frozen"
+globs = ["Dockery.Frozen.Theorems.+"]
+leanOptions = { linter.flexible = true, linter.mathlibStandardSet = true, linter.style.longFile = 1500 }
+
+# The proofs (namespaces `Dockery.Proof` and `Dockery.Internal.*`).
+[[lean_lib]]
+name = "Dockery"
+globs = ["Dockery.WellPosedness.+", "Dockery.NestedGroups.+", "Dockery.DensityEstimate.+",
+  "Dockery.Mixture.+", "Dockery.Convergence.+", "Dockery.Certificates.+", "Dockery.Final.+",
+  "Dockery.ThmC.+", "Dockery.Work.+"]
+leanOptions = { linter.flexible = true, linter.mathlibStandardSet = true, linter.style.longFile = 1500 }
+
+# Seal check: the type of each proved theorem is definitionally the frozen statement. Imports the
+# four sealed frozen theorem files; not a default target.
+[[lean_lib]]
+name = "Seal"
+globs = ["Seal.+"]
+
+# Axiom audit of the proved and sealed theorems. Not a default target.
+[[lean_lib]]
+name = "Audit"
+globs = ["Audit.+"]
+
+# Vendored ReactionDiffusionLib modules (the import closure used here; see
+# vendor/ReactionDiffusionLib/README.md).
+[[lean_lib]]
+name = "ReactionDiffusionLib"
+srcDir = "vendor/ReactionDiffusionLib"
+globs = ["ReactionDiffusionLib.+"]
+leanOptions = { linter.flexible = true, linter.mathlibStandardSet = true, linter.style.longFile = 1500 }
+
+# Vendored PaperLib modules (copied unchanged; Apache-2.0, see vendor/PaperLib/LICENSE), built
+# with the Lean options of PaperLib's own lakefile at 73c76b4ba5589d4214cc55baeacc7d3984d29c86.
+[[lean_lib]]
+name = "PaperLib"
+srcDir = "vendor/PaperLib"
+globs = ["PaperLib.+"]
+leanOptions = { pp.unicode.fun = true, autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3, warn.sorry = true, warningAsError = true, weak.linter.flexible = true, weak.linter.mathlibStandardSet = true, weak.linter.sorryStatement = true, weak.linter.structurePropField = true, weak.linter.style.header = false, weak.linter.style.longFile = 1500, weak.linter.style.longFileDefValue = 1500 }
