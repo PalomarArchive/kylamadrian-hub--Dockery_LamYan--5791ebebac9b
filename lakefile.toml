@@ -58,6 +58,13 @@ globs = ["Seal.+"]
 name = "Audit"
 globs = ["Audit.+"]
 
+# Palomar registry entry: Comparator Challenge/Solution pair and its supporting modules
+# (Palomar/DockeryLamYan/). Not a default target.
+[[lean_lib]]
+name = "Palomar"
+globs = ["Palomar.+"]
+leanOptions = { linter.flexible = true, linter.mathlibStandardSet = true, linter.style.longFile = 1500 }
+
 # Vendored ReactionDiffusionLib modules (the import closure used here; see
 # vendor/ReactionDiffusionLib/README.md).
 [[lean_lib]]

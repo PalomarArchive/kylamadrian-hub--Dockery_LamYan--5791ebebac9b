@@ -1,6 +1,6 @@
 name: build
 
-# Manual dispatch only: builds the libraries, the seal check and the axiom audit.
+# Manual dispatch only: builds the libraries, the seal check, the axiom audit and the Palomar entry.
 on:
   workflow_dispatch:
 
@@ -34,3 +34,28 @@ jobs:
         run: |
           test "$(grep -c "depends on axioms" audit.log)" -eq 8
           test "$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]" audit.log)" -eq 8
+      - name: Palomar entry (static check)
+        run: python3 scripts/check_palomar_entry.py
+      # Palomar's verifier judges the entry with `lake comparator` (Lean's kernel, then the
+      # independent kernels con-ron and nanoda shipped with the toolchain). Same check here; the
+      # comparator sandbox needs bubblewrap.
+      - name: Install bubblewrap for lake comparator's sandbox
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq bubblewrap >/dev/null
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Palomar entry (comparator)
+        run: |
+          set -euo pipefail
+          tc_bin="$(lean --print-prefix)/bin"
+          export PATH="$tc_bin:$PATH"
+          lake build Palomar.DockeryLamYan.Challenge Palomar.DockeryLamYan.Solution
+          ext="${RUNNER_TEMP}/DockeryLamYan-comparator.json"
+          python3 - Palomar/DockeryLamYan/comparator.json "$ext" <<'PY'
+          import json, sys
+          c = json.load(open(sys.argv[1]))
+          c.pop("enable_nanoda", None)  # comparator refuses it together with external_kernels
+          c["external_kernels"] = {"nanoda": ["nanoda_bin"], "con-ron": ["con-ron"]}
+          json.dump(c, open(sys.argv[2], "w"), indent=1)
+          PY
+          lake comparator --config "$ext"

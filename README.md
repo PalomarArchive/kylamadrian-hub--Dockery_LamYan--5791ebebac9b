@@ -132,6 +132,31 @@ Everything under `Dockery/` (namespaces `Dockery.Proof`, `Dockery.Internal.*`) i
 checked by Lean. Its namespaces are working names of the development; its module paths are
 sorted by topic (see Layout).
 
+## Palomar entry
+
+`Palomar/DockeryLamYan/` is a Comparator Challenge/Solution pair for the
+[Palomar registry](https://github.com/PalomarRegistry/PalomarSubmission), with
+`comparator.json` and `formalization.yaml`:
+
+- `Challenge.lean` states the four theorems (`DockeryLamYan.theorem_A_i`, `theorem_A_ii`,
+  `theorem_B`, `theorem_C`) with copies of the ten definitions they use, in the namespace
+  `DockeryLamYan`, importing only Mathlib.
+- `Definitions.lean` contains the same definitions, byte for byte; the Solution imports it.
+- `Bridge.lean` proves that each copy equals the definition used by the frozen statements.
+- `Solution.lean` proves the four statements from the sealed frozen theorems.
+
+`python3 scripts/check_palomar_entry.py` checks that the definitions of `Challenge.lean` and
+`Definitions.lean` agree and that the Challenge and Solution state the same theorems. The
+comparison itself:
+
+```sh
+lake build Palomar.DockeryLamYan.Challenge Palomar.DockeryLamYan.Solution
+lake comparator --config Palomar/DockeryLamYan/comparator.json
+```
+
+`lake comparator` needs its sandbox (bubblewrap, Linux); CI runs it with Lean's kernel and the
+independent kernels con-ron and nanoda.
+
 ## Building
 
 Lean `v4.36.0` (see `lean-toolchain`), Mathlib `v4.36.0` (`fc4f59e5`), Tau Ceti `d91980bd`.
@@ -167,6 +192,7 @@ frozen theorems and the four proved theorems they are sealed with.
     `Work/MIX/ThmAii.lean` (Theorem A(ii)) and `Work/THMB/Final.lean` (Theorem B), imported by
     the sealed frozen theorems and kept at their paths.
 - `Seal/`, `Audit/` — seal check and axiom audit (non-default libraries).
+- `Palomar/DockeryLamYan/` — the Palomar entry (non-default library `Palomar`; see above).
 - `vendor/ReactionDiffusionLib/`, `vendor/PaperLib/` — unchanged copies of the modules used from
   [ReactionDiffusionLib](https://github.com/kylamadrian-hub/ReactionDiffusionLib) and from PaperLib
   ([google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers)).

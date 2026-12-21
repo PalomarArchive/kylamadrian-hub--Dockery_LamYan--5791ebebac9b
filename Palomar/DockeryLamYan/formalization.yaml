@@ -1,0 +1,185 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Selection for slow dispersal in multispecies competition (Yan–Lam, Theorems A, B and C)"
+  description: >-
+    A Lean 4 / Mathlib formalization of the main results of A. Yan and K.-Y. Lam, "Selection
+    for slow dispersal in multispecies competition: A computer-assisted proof". For the
+    competition–diffusion system ∂ₜuᵢ = dᵢΔuᵢ + (m(x) − ∑ⱼuⱼ)uᵢ in a bounded connected C^{2,α}
+    domain Ω ⊂ ℝⁿ with homogeneous Neumann boundary conditions, N ≥ 2 species and diffusion rates
+    0 < d₁ < ⋯ < d_N, the theorems give explicit conditions on the resource m under which the
+    slowest disperser wins for every nonnegative, nontrivial initial data: u₁ → θ and uᵢ → 0
+    (i ≥ 2) uniformly on Ω̄, where θ is the positive steady state of d₁Δθ + θ(m − θ) = 0. This is
+    a case of the conjecture of Dockery, Hutson, Mischaikow and Pernarowski (1998) for N species.
+    Theorem A: for m > 0, (i) max m ≤ (7/4) min m suffices for any N and any rates, and
+    (ii) max m ≤ 2 min m suffices when d_N/d₁ ≤ 20.9. Theorem B: for m of any sign, with
+    Θ = log(max θ/min θ) and M = max(m/θ), the conditions Θ ≤ 0.56 and (M − 1)Θ < 1.128 suffice.
+    Theorem C: in one space dimension with m ≥ 0, Θ ≤ 0.56 alone suffices. The proofs construct
+    Lyapunov functionals from nested group totals of the species and a mixture entropy; two steps
+    are computer-assisted in the paper and are proved in Lean by reflection with exact rational
+    arithmetic: an interval-arithmetic certificate for a two-parameter inequality (Lemma 3.3.3,
+    about 6,000 boxes) and Bernstein-coefficient bounds for four polynomials in two variables
+    (Lemma 4.6.1). The theorems hold for every classical solution; existence of classical
+    solutions is classical and is not part of the statements.
+  authors:
+    - "Adrian Lam (King-Yeung Lam)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Adrian Lam (King-Yeung Lam)"
+
+classification:
+  arxiv: ["math.AP", "q-bio.PE"]
+  msc2020: ["35K57", "35B40", "35K51", "92D25", "92D15", "65G30"]
+
+sources:
+  - title: "Selection for slow dispersal in multispecies competition: A computer-assisted proof"
+    authors:
+      - "An Yan"
+      - "King-Yeung Lam"
+    type: "paper"
+    location: "Manuscript, version of 21 December 2026, §1.1: Theorems A(i), A(ii), B and C"
+    relationship: "formalizes"
+    note: >-
+      Every compared theorem is the statement of §1.1 under the standing assumptions (H), with the
+      encodings listed under fidelity.divergences. The maintainer is a coauthor of the paper; the
+      other author has agreed to the formalization being published. The paper is not yet posted;
+      its arXiv identifier will be added when it is.
+    author_endorsement: "participated"
+  - title: "The evolution of slow dispersal rates: a reaction diffusion model"
+    authors:
+      - "J. Dockery"
+      - "V. Hutson"
+      - "K. Mischaikow"
+      - "M. Pernarowski"
+    type: "paper"
+    location: "J. Math. Biol. 37 (1998), 61–83"
+    relationship: "background"
+    note: >-
+      The model and the conjecture that the slowest disperser excludes the others; the formalized
+      theorems prove cases of it.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/tree/73c76b4ba5589d4214cc55baeacc7d3984d29c86"
+    relationship: "builds-on"
+    note: >-
+      PaperLib modules (domains of class C^{2,α}, inward unit normals, the non-divergence
+      operator, parabolic and elliptic regularity) are included unchanged under vendor/PaperLib
+      (Apache-2.0) and used by the proofs.
+  - id: "https://github.com/kylamadrian-hub/ReactionDiffusionLib"
+    relationship: "builds-on"
+    note: >-
+      Modules of ReactionDiffusionLib (classical solutions of oblique boundary-value problems,
+      maximum principles) are included under vendor/ReactionDiffusionLib and used by the proofs.
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0"
+    relationship: "builds-on"
+    note: "A Lake dependency of the proofs (through PaperLib); the Challenge does not import it."
+
+status:
+  scope: >-
+    Formalized: Theorems A(i), A(ii), B and C of §1.1, for every classical solution of (1.1)
+    with continuous, nonnegative, nontrivial initial data, under the standing assumptions (H);
+    the computer-assisted Lemmas 3.3.3 and 4.6.1 are proved inside Lean. Not formalized: the
+    existence of classical solutions (a classical result, not needed for the statements), and the
+    discussion of Section 5.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+  main_results:
+    - declaration: "DockeryLamYan.theorem_A_i"
+      file: "Palomar/DockeryLamYan/Challenge.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "Palomar/DockeryLamYan/comparator.json"
+    - declaration: "DockeryLamYan.theorem_A_ii"
+      file: "Palomar/DockeryLamYan/Challenge.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "Palomar/DockeryLamYan/comparator.json"
+    - declaration: "DockeryLamYan.theorem_B"
+      file: "Palomar/DockeryLamYan/Challenge.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "Palomar/DockeryLamYan/comparator.json"
+    - declaration: "DockeryLamYan.theorem_C"
+      file: "Palomar/DockeryLamYan/Challenge.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "Palomar/DockeryLamYan/comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-assisted: Claude agents wrote the Lean proofs, the certificate checkers and the
+        supporting infrastructure under the maintainer's supervision, using Lean, Lake, Mathlib
+        search tools and independent agent audits of statements and seals.
+      cost:
+        spend_usd: "subscription-based"
+        hardware: "local machine and GitHub-hosted CI"
+      prompting_notes: >-
+        Each statement was frozen after the maintainer's approval and before any proof was
+        attempted; agents then proved the frozen statements without changing them.
+    - method: "manual"
+      tool_setup: >-
+        The maintainer, a coauthor of the paper, chose and approved every definition and theorem
+        statement and decided every reading of the source.
+  spend_usd: "subscription-based"
+  notes: >-
+    The mathematics is that of the paper by A. Yan and K.-Y. Lam. The Lean formalization was made
+    with AI assistance (Claude, Anthropic) under the supervision of the maintainer, who approved
+    every formal statement; Lean checks every proof.
+
+fidelity:
+  divergences: >-
+    (1) Maxima and minima over Ω̄ are encoded by pointwise inequalities: max m ≤ (7/4) min m as
+    4m(x) ≤ 7m(y), max m ≤ 2 min m as m(x) ≤ 2m(y), Θ = log(max θ/min θ) and M = max(m/θ) as
+    upper bounds θ(x) ≤ e^Θ θ(y) and m(x) ≤ Mθ(x), for all x, y ∈ Ω̄; d_N/d₁ ≤ 20.9 as
+    d_N ≤ 20.9 d₁. (2) In Theorem A the steady state θ = θ_{d₁} is asserted to exist as part of
+    the conclusion; in Theorems B and C a positive steady state θ is a hypothesis (it is unique).
+    (3) Theorem C's bounded interval Ω ⊂ ℝ is a connected C^{2,α} domain in ℝⁿ with n = 1.
+    (4) A classical solution of (1.1) is continuous on [0, ∞) × Ω̄, of class C^{2,1} on
+    (0, ∞) × Ω, satisfies the equation pointwise there, and the Neumann condition through the
+    continuous extension of its spatial gradient to Ω̄ and the inward unit normal; a positive
+    steady state is a C²(Ω) ∩ C¹(Ω̄) solution of (1.2), positive on Ω̄. (5) The standing
+    assumptions (H) are the first binders of every theorem: Ω bounded, connected, of class
+    C^{2,α} with 0 < α < 1; m ∈ C^α(Ω̄) not constant; N ≥ 2; 0 < d₁ < ⋯ < d_N; initial data
+    continuous on Ω̄, nonnegative and not identically zero. (6) The inward unit normal is
+    defined as a choice that is 0 where no inward unit normal exists; it is only evaluated at
+    boundary points of a C^{2,α} domain, where it exists.
+
+review:
+  status: "author-verified"
+  reviewers:
+    - "Adrian Lam (King-Yeung Lam)"
+  notes: >-
+    Every definition and statement was compared with the paper by independent agent statement
+    audits (binders, quantifiers, junk values) and approved by the maintainer, a coauthor of the
+    paper, before it was frozen; the proofs were checked by Lean, by kernel replay of every
+    module, and by independent agent seal audits, not by a person.
+
+alignment:
+  namespace: "DockeryLamYan"
+  statements:
+    - source: "Theorem A(i) (§1.1)"
+      lean: "DockeryLamYan.theorem_A_i"
+      module: "Palomar.DockeryLamYan.Challenge"
+      status: "proved"
+    - source: "Theorem A(ii) (§1.1)"
+      lean: "DockeryLamYan.theorem_A_ii"
+      module: "Palomar.DockeryLamYan.Challenge"
+      status: "proved"
+    - source: "Theorem B (§1.1)"
+      lean: "DockeryLamYan.theorem_B"
+      module: "Palomar.DockeryLamYan.Challenge"
+      status: "proved"
+    - source: "Theorem C (§1.1)"
+      lean: "DockeryLamYan.theorem_C"
+      module: "Palomar.DockeryLamYan.Challenge"
+      status: "proved"
+
+acknowledgements: >-
+  Mathlib; Tau Ceti; PaperLib (google-deepmind/formal-papers), whose modules used by the proofs
+  are included unchanged under vendor/PaperLib; ReactionDiffusionLib.

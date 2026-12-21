@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Palomar.DockeryLamYan.Challenge",
+  "solution_module": "Palomar.DockeryLamYan.Solution",
+  "theorem_names": [
+    "DockeryLamYan.theorem_A_i",
+    "DockeryLamYan.theorem_A_ii",
+    "DockeryLamYan.theorem_B",
+    "DockeryLamYan.theorem_C"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
